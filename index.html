@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -19,18 +18,39 @@
 
 <div class="widget">
     <h2>Últimas Notícias</h2>
-    <div class="news-item">
-        <a href="#" class="news-title">Notícia de Exemplo 1</a>
-        <div class="news-date">10 de Dezembro, 2026</div>
-    </div>
-    <div class="news-item">
-        <a href="#" class="news-title">Notícia de Exemplo 2</a>
-        <div class="news-date">9 de Dezembro, 2026</div>
+    <div id="news-container">
+        <p>Carregando notícias...</p>
     </div>
 </div>
 
 <script>
-    // Seu código JavaScript para buscar a API virá aqui
+    const apiKey = '4437778e860b45e7aa6fcd023776e684';
+    const url = `https://newsapi.org/v2/top-headlines?country=br&apiKey=${apiKey}`;
+
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            const container = document.getElementById('news-container');
+            container.innerHTML = '';
+            
+            if (data.articles && data.articles.length > 0) {
+                data.articles.slice(0, 5).forEach(article => {
+                    const item = document.createElement('div');
+                    item.className = 'news-item';
+                    item.innerHTML = `
+                        <a href="${article.url}" class="news-title" target="_blank">${article.title}</a>
+                        <div class="news-date">${new Date(article.publishedAt).toLocaleDateString()}</div>
+                    `;
+                    container.appendChild(item);
+                });
+            } else {
+                container.innerHTML = '<p>Nenhuma notícia encontrada.</p>';
+            }
+        })
+        .catch(error => {
+            console.error('Erro ao buscar notícias:', error);
+            document.getElementById('news-container').innerHTML = '<p>Erro ao carregar notícias.</p>';
+        });
 </script>
 
 </body>
