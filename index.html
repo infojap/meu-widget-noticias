@@ -24,7 +24,7 @@
 </div>
 
 <script>
-    const apiKey = '4437778e860b45e7aa6fcd023776e684';
+    const apiKey = 'SUA_CHAVE_AQUI';
     const url = `https://newsapi.org/v2/top-headlines?country=br&apiKey=${apiKey}`;
 
     fetch(url)
@@ -32,7 +32,7 @@
         .then(data => {
             const container = document.getElementById('news-container');
             container.innerHTML = '';
-            
+
             if (data.articles && data.articles.length > 0) {
                 data.articles.slice(0, 5).forEach(article => {
                     const item = document.createElement('div');
