@@ -25,7 +25,7 @@
 
 <script>
     const apiKey = '4437778e860b45e7aa6fcd023776e684';
-    const url = `https://newsapi.org/v2/top-headlines?country=br&apiKey=${apikey}`;
+    const url = `https://newsapi.org/v2/top-headlines?country=br&apiKey='${apikey}`;
 
     fetch(url)
         .then(response => response.json())
